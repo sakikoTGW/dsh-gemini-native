@@ -1,0 +1,36 @@
+{
+  "name": "dsh-gemini-native",
+  "version": "0.1.0",
+  "description": "Native Gemini models for DeepSeek Harness with discovered models, configurable capabilities, images and lossless thought-signature replay.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "src", "scripts", "tests", "catalog.json", "cordis.patch.yml", "locale", "icon.svg", "README.md", "LICENSE", "THIRD_PARTY_NOTICES"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "engines": { "node": ">=22.19.0", "dsh": ">=0.2.2-rc.5 <0.3.0" },
+  "scripts": { "test": "node --test tests/*.test.js", "test:host": "node --test tests/host.integration.js tests/*.test.js", "smoke:live": "node scripts/smoke-live.js", "check": "node --check index.js", "sync-catalog": "node scripts/sync-catalog.js https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json" },
+  "dependencies": { "@google/genai": "3.7.0" },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-credentials": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": { "optional": true },
+    "@deepseek-ai/dsh-credentials": { "optional": true },
+    "@deepseek-ai/dsh-tools": { "optional": true },
+    "@deepseek-ai/schemastery": { "optional": true }
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/sakikoTGW/dsh-gemini-native.git" },
+  "bugs": { "url": "https://github.com/sakikoTGW/dsh-gemini-native/issues" },
+  "homepage": "https://github.com/sakikoTGW/dsh-gemini-native",
+  "author": "sakikoTGW",
+  "license": "MIT",
+  "keywords": ["dsh-plugin", "deepseek-harness", "gemini", "google", "multimodal"]
+}

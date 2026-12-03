@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gemini native",
+    "description": "通过 Google 原生 SDK 使用 Gemini，复用 GEMINI_API_KEY 凭据。模型列表来自 Google，图片和推理支持来自版本化能力数据或持久化覆盖。提供模型查询、刷新和配置工具，默认隐藏能力未知的模型。"
+  }
+}

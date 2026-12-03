@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gemini native",
+    "description": "Use Gemini through the native Google SDK with your GEMINI_API_KEY credential. Discovers models from Google; image and thinking support come from versioned capability data or saved overrides. Includes a model list, refresh, and configuration tool. Unknown models are hidden by default."
+  }
+}

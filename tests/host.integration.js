@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { importHost } from '../src/host.js';
+import * as plugin from '../index.js';
+const { Context } = await importHost('@deepseek-ai/cordis');
+const { LlmRuntime, LlmAdapter } = await importHost('@deepseek-ai/dsh-llm');
+const { ToolsService } = await importHost('@deepseek-ai/dsh-tools');
+const { default: SystemPrompt } = await importHost('@deepseek-ai/dsh-system-prompt');
+
+test('actual host schema preserves absent overrides, defaults and rejects invalid capabilities',()=>{
+  const defaults=plugin.Config({});assert.equal(defaults.options.provider,'gemini-native');
+  const input=plugin.Config({options:{modelOverrides:{future:{input:['text','image']}}}}).options.modelOverrides.future;
+  assert.deepEqual(input,{input:['text','image']});
+  const disabled=plugin.Config({options:{modelOverrides:{future:{reasoning:null}}}}).options.modelOverrides.future;
+  assert.equal(disabled.reasoning,null);
+  for(const options of [{baseURL:'https://user:secret@example.com'},{modelOverrides:{future:{reasoning:{parameter:'thinkingLevel',efforts:{},defaultEffort:'nope'}}}},{modelOverrides:{future:{input:[]}}}])assert.throws(()=>plugin.Config({options}));
+});
+test('plugin registers via actual Cordis llm and tools services, config edits preserve unrelated fields, reload disposes owned registrations',async t=>{
+  const ctx=new Context();
+  t.after(()=>ctx.fiber.dispose());
+  ctx.provide('credentials',{resolve:async()=>undefined});
+  await ctx.plugin(LlmRuntime).await();
+  await ctx.plugin(SystemPrompt).await();
+  await ctx.plugin(ToolsService).await();
+  let stored={other:'retained',options:{displayName:'Test name',modelOverrides:{unrelated:{input:['text']}}}};
+  let pluginFiber;
+  let owningFiber;
+  const entry={};
+  ctx.on('test/gemini-fiber', fiber => { owningFiber=fiber; fiber.entry=entry; });
+  const mounted={...plugin,apply:async(pluginContext,config)=>{pluginContext.emit('test/gemini-fiber',pluginContext.fiber);return plugin.apply(pluginContext,config);}};
+  ctx.provide('configEditor',{edit:async(candidate,change)=>{
+    assert.equal(candidate,entry);
+    stored=change(structuredClone(stored));
+    owningFiber.resolveConfig(stored);
+  }});
+  pluginFiber=ctx.plugin(mounted,stored);
+  await pluginFiber.await();
+  pluginFiber.entry=entry;
+  assert.ok(ctx.llm.listProviders().some(row=>row.id==='gemini-native'&&row.name==='Test name'), JSON.stringify({state:pluginFiber.state,providers:ctx.llm.listProviders(),tools:ctx.get('tools')!==undefined,credentials:ctx.get('credentials')!==undefined}));
+  const tool=ctx.tools.get('gemini_native_models');assert.ok(tool);
+  assert.equal(ctx.tools.schemas().find(item=>item.name==='gemini_native_models').parameters.properties.capability.type,undefined);
+  const listed=await tool.execute({action:'list'},{signal:new AbortController().signal});
+  assert.equal(listed.error.code,'MISSING_CREDENTIAL');
+  await tool.execute({action:'configure',model:'future',capability:{input:['text','image'],reasoning:{parameter:'thinkingLevel',efforts:{arbitrary:'API_VALUE'}}}},{signal:new AbortController().signal});
+  assert.equal(stored.other,'retained');assert.equal(stored.options.displayName,'Test name');assert.deepEqual(stored.options.modelOverrides.unrelated,{input:['text']});
+  assert.equal(stored.options.modelOverrides.future.reasoning.efforts.arbitrary,'API_VALUE');
+  await tool.execute({action:'configure',model:'future',capability:null},{signal:new AbortController().signal});assert.equal(stored.options.modelOverrides.future,undefined);
+  const other=ctx.llm.registerAdapter(['taken'],new LlmAdapter());
+  assert.throws(()=>owningFiber.resolveConfig({options:{provider:'taken'}}),error=>error.code==='DUPLICATE_ADAPTER');
+  assert.ok(ctx.llm.listProviders().some(row=>row.id==='gemini-native'));
+  other();
+  await pluginFiber.dispose();
+  assert.equal(ctx.llm.listProviders().length,0);assert.equal(ctx.tools.get('gemini_native_models'),undefined);
+  const restarted=ctx.plugin(plugin,{options:{provider:'configured-native',modelOverrides:{future:{input:['text']}}}});
+  await restarted.await();assert.ok(ctx.llm.listProviders().some(row=>row.id==='configured-native'));
+});

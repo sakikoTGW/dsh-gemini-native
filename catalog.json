@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json",
+  "description": "Generated capability metadata, not a claim of account availability. Refresh with npm run sync-catalog. Model availability and token limits come from the Google Models API.",
+  "models": {
+    "deep-research-max-preview-04-2026": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "deep-research-preview-04-2026": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-2.5-flash": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-2.5-flash-lite": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-2.5-pro": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3-flash-preview": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.1-flash-lite": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.1-pro-preview": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.1-pro-preview-customtools": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.5-flash": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.5-flash-lite": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.6-flash": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.7-flash": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-3.8-flash": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-4-argon": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-4-carbon": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-4-hydrogen": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-4-neon": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-flash-latest": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-flash-lite-latest": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-pro-latest": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemini-robotics-er-2-preview": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "minimal",
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemma-4-26b-a4b-it": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "MINIMAL",
+          "high": "HIGH"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    },
+    "gemma-4-31b-it": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoning": {
+        "parameter": "thinkingLevel",
+        "efforts": {
+          "minimal": "MINIMAL",
+          "high": "HIGH"
+        }
+      },
+      "source": "https://unpkg.com/@earendil-works/pi-ai@1.7.0/dist/providers/data/google.json"
+    }
+  }
+}
